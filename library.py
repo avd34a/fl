@@ -127,7 +127,7 @@ class Library:
     def is_available(self, book_id):
         """Книга свободна, если нет невозвращённых выдач."""
         n = self.conn.execute(
-            "SELECT COUNT(*) FROM issues WHERE book_id = ? AND returned = 1",
+            "SELECT COUNT(*) FROM issues WHERE book_id = ? AND returned = 0",
             (book_id,),
         ).fetchone()[0]
         return n == 0
