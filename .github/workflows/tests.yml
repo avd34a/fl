@@ -1,0 +1,29 @@
+name: Автоматические тесты
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: Тестирование
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Запуск автоматических тестов
+        run: python -m unittest -v test_library
+
+  profiling:
+    name: Профилирование
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Профилирование программы
+        run: python profile_library.py
